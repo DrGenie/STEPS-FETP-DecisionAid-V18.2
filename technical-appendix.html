@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>STEPS User Guide for FETP Stakeholders</title>
+  <style>
+    :root{
+      --wb-blue:#0072BC;
+      --wb-blue-dark:#005B94;
+      --ink:#102A43;
+      --muted:#52606D;
+      --bg:#F5F7FA;
+      --card:#FFFFFF;
+      --border:#D9E2EC;
+      --radius:14px;
+    }
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;}
+    header{background:linear-gradient(90deg,var(--wb-blue),var(--wb-blue-dark));color:#fff;padding:24px 18px;}
+    header h1{margin:0 0 8px 0;font-size:22px;letter-spacing:.2px;}
+    header p{margin:0;color:rgba(255,255,255,.92);max-width:980px;}
+    main{max-width:1040px;margin:0 auto;padding:18px;}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 16px;margin:12px 0;box-shadow:0 10px 24px rgba(16,42,67,.06);}
+    h2{margin:0 0 10px 0;font-size:18px;}
+    h3{margin:14px 0 8px 0;font-size:16px;}
+    p{margin:8px 0;color:var(--ink);}
+    .muted{color:var(--muted);}
+    .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;background:#F0F4F8;border:1px solid var(--border);padding:1px 6px;border-radius:8px;font-size:13px;}
+    .grid{display:grid;grid-template-columns:1fr;gap:12px;}
+    @media (min-width: 900px){.grid{grid-template-columns:1fr 1fr;}}
+    .callout{border-left:5px solid var(--wb-blue);padding:10px 12px;background:#E6F2FB;border-radius:12px;}
+    a{color:var(--wb-blue);text-decoration:none;}
+    a:hover{text-decoration:underline;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>STEPS (Scalable Training Estimation and Planning System)</h1>
+    <p>Plain language guide for using the FETP India scale-up decision aid. This appendix explains what the tool does, how to use it, what the numbers mean, and how to interpret feasibility constraints and uncertainty bands.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. What STEPS does and does not do</h2>
+      <p>STEPS is a client-side planning tool that helps you compare training scale-up options across the Frontline, Intermediate, and Advanced tiers. It turns your inputs (cohorts, trainees, completion rates, delivery modes, mentorship intensity, costs, and key assumptions) into a consistent set of outputs: national training volumes, estimated costs, estimated benefits (where enabled), net benefit, benefit–cost ratio (BCR), and capacity flags (mentors and training hubs/sites).</p>
+      <p class="muted">What STEPS does <strong>not</strong> do: it is not an epidemiological transmission model; it does not predict outbreaks. It also does not replace programme budgeting, HR planning, or site accreditation decisions. It provides structured comparisons and transparent arithmetic based on the assumptions you set.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Quick start: how to use the tool (step-by-step)</h2>
+      <h3>Step 1 — Start from the baseline (status quo)</h3>
+      <p>Open the <span class="kbd">Planner</span> tab and confirm the baseline (“business as usual”) values. These defaults represent the current programme structure. Use the help icons next to each input if you are unsure what a field means.</p>
+
+      <h3>Step 2 — Build a scenario</h3>
+      <p>Still in the <span class="kbd">Planner</span> tab, adjust the inputs for the tier or portfolio you want to test (for example, increasing Intermediate cohorts or changing delivery mode). As you change inputs, outputs update automatically.</p>
+
+      <h3>Step 3 — Check feasibility (mentors and sites)</h3>
+      <p>Look for feasibility indicators. If a scenario requires more mentors or training hubs/sites than the numbers available nationally, the tool flags a constraint. This means the scenario may still be desirable, but it likely needs a staged rollout (for example, mentor pipeline expansion first, then cohort expansion).</p>
+
+      <h3>Step 4 — Save scenarios</h3>
+      <p>Use <span class="kbd">Save scenario</span>. This stores the scenario in your browser (local storage). You can pin or shortlist scenarios for reporting.</p>
+
+      <h3>Step 5 — Compare and export</h3>
+      <p>Open the <span class="kbd">Saved Scenarios</span> tab to compare scenarios. Use Word exports to generate decision-ready outputs (standard or brief). Use the <span class="kbd">Copilot</span> tab to generate copy-ready prompts for a policy brief or a scenario comparison report.</p>
+    </section>
+
+    <section class="card">
+      <h2>3. Key outputs: what the numbers mean</h2>
+
+      <h3>3.1 Training outputs</h3>
+      <p><strong>Graduates trained</strong> is calculated from the number of cohorts and trainees per cohort, adjusted by completion rates. “Completion rate” is the share of enrolled trainees who successfully finish the programme.</p>
+      <p><strong>Effective graduates</strong> can be adjusted by “graduates who stay in the system” (retention). If you set retention to 85%, the tool counts 85% of completers as still contributing to the workforce and associated benefits. This is a transparent way to account for attrition out of the health system.</p>
+
+      <h3>3.2 Costs</h3>
+      <p>Costs are based on your cost per trainee (per month) and programme duration assumptions (where used). If you are using the national totals view, the tool aggregates costs across cohorts in the planning horizon.</p>
+
+      <h3>3.3 Benefits, net benefit, and BCR</h3>
+      <p>Where benefits are enabled, STEPS converts expected performance into monetary terms using an outbreak-response value assumption (value per outbreak responded) and an “outbreak responses per graduate per year” assumption. Benefits are discounted over the planning horizon using the discount rate in the Settings tab.</p>
+      <p><strong>Net benefit</strong> is benefits minus costs. <strong>BCR</strong> is benefits divided by costs (a BCR above 1 implies estimated benefits exceed estimated costs under the chosen assumptions).</p>
+
+      <h3>3.4 Feasibility constraints</h3>
+      <p>Two constraints are tracked:</p>
+      <p><strong>Mentors</strong>: scenarios that imply a mentor requirement above the “available mentors nationally” value are flagged. This indicates the need for mentor recruitment, training, or a phased cohort schedule.</p>
+      <p><strong>Training hubs/sites</strong>: scenarios that require more hubs/sites than currently available are flagged. This indicates the need for site accreditation and capacity building.</p>
+    </section>
+
+    <section class="card">
+      <h2>4. Worked example (simple arithmetic)</h2>
+      <p>This is a worked example showing how STEPS converts inputs into training outputs.</p>
+      <div class="callout">
+        <p><strong>Example:</strong> Intermediate tier has 11 cohorts/year, 18 trainees per cohort, completion rate 75%, retention 85%.</p>
+        <p>1) Enrolled trainees per year = 11 × 18 = 198.</p>
+        <p>2) Completers per year = 198 × 0.75 = 148.5 (≈149).</p>
+        <p>3) Retained (stay in system) = 149 × 0.85 = 126.7 (≈127).</p>
+      </div>
+      <p class="muted">This is the logic STEPS uses throughout: cohort volumes × completion × retention. Costs and benefits are then layered on using the chosen cost and outcome assumptions.</p>
+    </section>
+
+    <section class="card">
+      <h2>5. IHR benchmark forecast module (Intermediate + Advanced workforce)</h2>
+      <p>This tool includes a dedicated forecast panel to assess how quickly India could close the Intermediate/Advanced workforce gap relative to an IHR-aligned benchmark.</p>
+
+      <h3>5.1 Default benchmark framing</h3>
+      <p>STEPS aligns the default target with the CDC framing that India needs to train <strong>over 7,000 epidemiologists</strong> to meet International Health Regulation targets. The defaults therefore use a target of 7,350 (rounded) to reflect a “7,000+” requirement. The CDC statement is available on the CDC India page and the CDC India fact sheet.</p>
+
+      <h3>5.2 What the forecast does</h3>
+      <p>The forecast projects year-by-year growth in the Intermediate + Advanced workforce under capacity constraints. It accounts for:</p>
+      <p>• Training duration (Intermediate ~12 months; Advanced ~24 months)</p>
+      <p>• Site capacity (Intermediate fellows per site per year; Advanced cohort size per site, occupying the site for two years)</p>
+      <p>• Mentor constraints (mentor-to-fellow ratio)</p>
+      <p>• Attrition (applied annually to graduates, mentors, and trainees, depending on settings)</p>
+      <p>• Mentor pipeline from Advanced graduates (a share becomes mentors in the following year)</p>
+
+      <h3>5.3 Two modelling options</h3>
+      <p><strong>Option A — Intermediate + Advanced only:</strong> expands Intermediate and Advanced intake within site and mentor constraints, and grows mentors using a share of Advanced graduates.</p>
+      <p><strong>Option B — All tiers pipeline:</strong> allows Frontline graduates to feed into Intermediate, and Intermediate into Advanced, according to your transition assumptions. This option helps show why a Frontline layer can accelerate growth and help reach 7-1-7 response targets.</p>
+
+      <h3>5.4 Sensitivity bands (no redesign)</h3>
+      <p>The forecast supports a simple uncertainty band for policymakers:</p>
+      <p>• If you enter a range (for example <span class="kbd">25-35</span>) the tool runs a <em>low</em>, <em>mid</em>, and <em>high</em> case.</p>
+      <p>• If you enter a single number, the tool applies a conservative ±5 percentage point band to attrition and mentor-conversion assumptions to show a plausible range.</p>
+      <p>The chart shows the mid case with a shaded band (low–high).</p>
+
+      <h3>5.5 How to interpret “binding constraints”</h3>
+      <p>If the forecast says “mentor constrained”, it means the desired fellows exceed what mentors can supervise under the mentor-to-fellow ratio. If it says “site constrained”, it means sites are the limiting factor (not enough accredited hubs/sites, or sites are occupied by long Advanced cohorts).</p>
+    </section>
+
+    <section class="card">
+      <h2>6. Reporting with Copilot prompts</h2>
+      <p>The <span class="kbd">Copilot</span> tab generates copy-ready prompts that you can paste into Microsoft Copilot or ChatGPT. Choose a template:</p>
+      <p>• <strong>Policy brief</strong>: produces a structured brief outline with baseline vs scenario deltas, costs, benefits, and feasibility.</p>
+      <p>• <strong>Scenario comparison report</strong>: produces a concise narrative comparing pinned/shortlisted scenarios and recommending a phased pathway.</p>
+      <p>Each prompt includes a compact JSON payload of the scenario inputs and assumptions so the narrative stays traceable to the tool settings.</p>
+    </section>
+
+    <section class="card">
+      <h2>7. Limitations and good practice</h2>
+      <p>• Treat output numbers as planning estimates. If you change retention, mentor ratios, or the value-per-outbreak assumption, results can shift materially.</p>
+      <p>• Use the feasibility flags as a planning guide: a “not feasible” flag suggests the need for staged expansion (mentor pipeline, then site expansion, then cohort expansion).</p>
+      <p>• For policy notes, always report the assumptions you used (completion, retention, mentors, sites, attrition). STEPS includes these in Word exports.</p>
+    </section>
+
+    <section class="card">
+      <h2>8. References</h2>
+      <p>CDC. <em>CDC in India | Global Health</em> (statement that India needs to train over 7,000 epidemiologists to meet International Health Regulation targets). <a href="https://www.cdc.gov/global-health/countries/india.html" target="_blank" rel="noopener">https://www.cdc.gov/global-health/countries/india.html</a></p>
+      <p>CDC. <em>India 2024 Fact Sheet</em> (PDF; repeats the “over 7,000 epidemiologists” statement). <a href="https://www.cdc.gov/global-health/media/pdfs/2024/12/India-2024-Fact-Sheet.pdf" target="_blank" rel="noopener">https://www.cdc.gov/global-health/media/pdfs/2024/12/India-2024-Fact-Sheet.pdf</a></p>
+      <p>TEPHINET / Task Force for Global Health. <em>The Global Field Epidemiology Roadmap</em> (benchmark framing often summarised as ~1 trained field epidemiologist per 200,000 population). <a href="https://www.tephinet.org/sites/default/files/content/attachment/2018-11-26/The%20Global%20Field%20Epidemiology%20Roadmap_11.26.18.FINAL_.pdf" target="_blank" rel="noopener">https://www.tephinet.org/sites/default/files/content/attachment/2018-11-26/The%20Global%20Field%20Epidemiology%20Roadmap_11.26.18.FINAL_.pdf</a></p>
+    </section>
+
+  </main>
+</body>
+</html>
